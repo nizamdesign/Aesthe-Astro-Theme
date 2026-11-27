@@ -1,0 +1,8 @@
+{
+  "footer": [
+    { "name": "FACEBOOK", "url": "https://facebook.com" },
+    { "name": "INSTAGRAM", "url": "https://instagram.com" },
+    { "name": "TWITTER", "url": "https://x.com" },
+    { "name": "LINKEDIN", "url": "https://linkedin.com" }
+  ]
+}

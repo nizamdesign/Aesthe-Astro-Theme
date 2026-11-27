@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import ProtectedSection from '@/components/sections/protected/ProtectedSection.astro';
+---
+
+<BaseLayout pageId="67db03f1706632a9c11c9a02" title={pageTitle('Protected page', config.site.title)} noindex>
+  <ProtectedSection />
+</BaseLayout>

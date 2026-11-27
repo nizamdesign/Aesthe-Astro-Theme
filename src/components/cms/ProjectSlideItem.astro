@@ -1,0 +1,53 @@
+---
+import type { ProjectEntry } from '@/lib/cms';
+
+/** One project in the home page slider. The first slide carries the scroll animation targets (data-w-id). */
+interface Props {
+  project: ProjectEntry;
+  animated?: boolean;
+}
+const { project, animated = false } = Astro.props;
+const background = project.image ? `background-image:url("${project.image.url}");` : '';
+---
+
+{animated ? (
+  <div data-w-id="55889450-16e9-5299-2c76-3d7ecbb13e17" style={`${background}opacity:0`} role="listitem" class="projects-item w-dyn-item">
+    <div style="height:0%" class="projects-bg"></div>
+    <div class="w-layout-blockcontainer main-container height-full zindex---1 w-container">
+      <div data-w-id="55889450-16e9-5299-2c76-3d7ecbb13e1a" style="opacity:0" class="projects-subitle-block">
+        <p class="section-subtitle body-main text-white">/ Our Projects</p>
+      </div>
+      <div data-w-id="55889450-16e9-5299-2c76-3d7ecbb13e1d" style="opacity:0" class="projects-items-contents-wrapper">
+        <a href={`/projects/${project.slug}`} class="projects-summary-block w-inline-block">
+          <h2 class="projects-summary">{project.summary}</h2>
+        </a>
+        <div class="project-name-block">
+          <div aria-label="projects-text-icon" class="projects-text-icon w-embed"><svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 11H21M10.5 0.5L10.5 21.5M17.4333 4.0386L2.58406 18.8878M17.9925 18.8877L3.14322 4.03842" stroke="currentColor" stroke-width="1.90909"></path>
+            </svg></div>
+          <div class="project-name">{project.title}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+) : (
+  <div style={background || undefined} role="listitem" class="projects-item w-dyn-item">
+    <div style="height:0%" class="projects-bg"></div>
+    <div class="w-layout-blockcontainer main-container height-full zindex---1 w-container">
+      <div class="projects-subitle-block">
+        <p class="section-subtitle body-main text-white">/ Our Projects</p>
+      </div>
+      <div class="projects-items-contents-wrapper">
+        <a href={`/projects/${project.slug}`} class="projects-summary-block w-inline-block">
+          <h2 class="projects-summary">{project.summary}</h2>
+        </a>
+        <div class="project-name-block">
+          <div aria-label="projects-text-icon" class="projects-text-icon w-embed"><svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 11H21M10.5 0.5L10.5 21.5M17.4333 4.0386L2.58406 18.8878M17.9925 18.8877L3.14322 4.03842" stroke="currentColor" stroke-width="1.90909"></path>
+            </svg></div>
+          <div class="project-name">{project.title}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}

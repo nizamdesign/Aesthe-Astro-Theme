@@ -1,0 +1,45 @@
+---
+import { getServices } from '@/lib/cms';
+
+const services = await getServices();
+---
+
+<section class="service-section-v2">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="service-v2-contents-wrapper">
+      <div class="service-collection-list-wrapper w-dyn-list">
+        {services.length > 0 ? (
+            <div role="list" class="service-cards-block w-dyn-items">
+              {services.map((service) => (
+                <div data-w-id="510d9aa3-71b1-c61c-1d61-dad5d754c601" style="opacity:0" role="listitem" class="service-card w-dyn-item">
+                  <div data-w-id="daa7e26f-3656-9ca9-dfe8-1db2cef718df" style="opacity:0" class="service-v2-image-block">{service.image && <img src={service.image.url} loading="lazy" alt={service.image.alt} sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset={service.image.srcset} class="service-v2-image">}
+                    <div class="image-bg"></div>
+                  </div>
+                  <div class="service-info-contents-block">
+                    <div data-w-id="0c4183b0-1b34-4650-db9a-89c20d7b50a7" style="opacity:0" class="service-v2-card-texts-block">
+                      <div class="service-v2-title-block">
+                        <div class="service-title-v2">{service.title}</div>
+                      </div>
+                      <div class="service-v2-summary-block">
+                        <p class="service-summary body-main">{service.summary}</p>
+                      </div>
+                    </div>
+                    <div data-w-id="f9145245-8b2c-470c-ceb0-1ad95ef3a1f3" style="opacity:0" class="service-card-v2-button-block">
+                      <a href={`/service/${service.slug}`} class="primary-button w-inline-block">
+                        <p class="button-text body-main">See Details</p>
+                        <div class="button-bg-overlay"></div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="w-dyn-empty">
+              <div>No items found.</div>
+            </div>
+          )}
+      </div>
+    </div>
+  </div>
+</section>

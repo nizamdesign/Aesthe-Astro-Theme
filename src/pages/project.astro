@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import ProjectHeroSection from '@/components/sections/projects/ProjectHeroSection.astro';
+import ProjectListSection from '@/components/sections/projects/ProjectListSection.astro';
+---
+
+<BaseLayout pageId="67da7f4912b65ffecb250a4c" title={pageTitle('Projects', config.site.title)}>
+  <Navbar />
+  <main class="main">
+    <ProjectHeroSection />
+    <ProjectListSection />
+  </main>
+  <Footer />
+</BaseLayout>

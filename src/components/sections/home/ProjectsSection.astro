@@ -1,0 +1,55 @@
+---
+import ProjectSlideItem from '@/components/cms/ProjectSlideItem.astro';
+import { getProjects } from '@/lib/cms';
+
+// Original: three slides, each a one-item collection list (projects 1, 2 and 3 by "order").
+const projects = await getProjects();
+const slides = [0, 1, 2].map((i) => projects[i]);
+---
+
+<section data-w-id="82939232-8b91-2028-1432-24f5f9226fc4" class="projects-section">
+  <div class="projects-contents-wrapper">
+    <div data-delay="4000" data-animation="over" class="projects-slider w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
+      <div class="projects-slider-mask w-slider-mask">
+            {slides.map((project, i) => (
+              <div class="projects-slide w-slide">
+                <div class="projects-collection-list-wrapper w-dyn-list">
+                  {project ? (
+                    <div role="list" class="projects-item-wrapper w-dyn-items">
+                      <ProjectSlideItem project={project} animated={i === 0} />
+                    </div>
+                  ) : (
+                    <div class="w-dyn-empty">
+                      <div>No items found.</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+      </div>
+      <div data-w-id="77e392e7-5d1b-4c00-6fab-c02f6f63b8cb" style="color:rgba(248,249,247,0.6)" class="project-slider-arrow left w-slider-arrow-left">
+        <div style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform-style:preserve-3d" class="secondary-button-bg-overlay"></div>
+        <div class="button-icon-block">
+          <div aria-label="button-icon-ab" style="-webkit-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="button-icon-ab left w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.91609 18.1895L18.6986 31.9697L16.9999 33.6541L0.345703 16.9999L16.9999 0.345703L18.6986 2.03016L4.91371 15.8103L33.6541 15.8103V18.1895L4.91609 18.1895Z" fill="currentColor"></path>
+            </svg></div>
+          <div aria-label="button-icon" style="-webkit-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="button-icon left w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.91609 18.1895L18.6986 31.9697L16.9999 33.6541L0.345703 16.9999L16.9999 0.345703L18.6986 2.03016L4.91371 15.8103L33.6541 15.8103V18.1895L4.91609 18.1895Z" fill="currentColor"></path>
+            </svg></div>
+        </div>
+      </div>
+      <div data-w-id="77e392e7-5d1b-4c00-6fab-c02f6f63b8cd" style="color:rgba(248,249,247,0.6)" class="project-slider-arrow right w-slider-arrow-right">
+        <div style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, null) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform-style:preserve-3d" class="secondary-button-bg-overlay"></div>
+        <div class="button-icon-block">
+          <div aria-label="button-icon-ab" style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="button-icon-ab right w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.0839 18.1895L15.3014 31.9697L17.0001 33.6541L33.6543 16.9999L17.0001 0.345703L15.3014 2.03016L29.0863 15.8103L0.345886 15.8103V18.1895L29.0839 18.1895Z" fill="currentColor"></path>
+            </svg></div>
+          <div aria-label="button-icon" style="-webkit-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="button-icon right w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M29.0839 18.1895L15.3014 31.9697L17.0001 33.6541L33.6543 16.9999L17.0001 0.345703L15.3014 2.03016L29.0863 15.8103L0.345886 15.8103V18.1895L29.0839 18.1895Z" fill="currentColor"></path>
+            </svg></div>
+        </div>
+      </div>
+      <div class="project-slide-nav w-slider-nav w-round w-num"></div>
+    </div>
+  </div>
+</section>

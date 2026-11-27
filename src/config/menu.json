@@ -1,0 +1,47 @@
+{
+  "main": [
+    { "name": "home", "url": "/" },
+    { "name": "about", "url": "/about-us" },
+    { "name": "Service", "url": "/services" }
+  ],
+  "dropdown": {
+    "name": "pages",
+    "groups": [
+      {
+        "title": "PAGES",
+        "links": [
+          { "name": "Home", "url": "/" },
+          { "name": "About", "url": "/about-us" },
+          { "name": "Service", "url": "/services" },
+          { "name": "Project", "url": "/project" },
+          { "name": "Blog", "url": "/blog" },
+          { "name": "Contact", "url": "/contact" }
+        ]
+      },
+      {
+        "title": "CMS Pages",
+        "links": [
+          { "name": "Project Details", "url": "/projects/:first" },
+          { "name": "Blog Details", "url": "/blogs/:first" },
+          { "name": "Service Details", "url": "/service/:first" }
+        ]
+      },
+      {
+        "title": "Utility",
+        "links": [
+          { "name": "Style Guide", "url": "/utility/style-guide" },
+          { "name": "Licenses", "url": "/utility/license" },
+          { "name": "Changelog", "url": "/utility/changelog" },
+          { "name": "Protected Password", "url": "/401" },
+          { "name": "404", "url": "/404" }
+        ]
+      }
+    ]
+  },
+  "after_dropdown": [{ "name": "Project", "url": "/project" }],
+  "footer": [
+    { "name": "Style Guide", "url": "/utility/style-guide" },
+    { "name": "Changelog", "url": "/utility/changelog" },
+    { "name": "Licence", "url": "/utility/license" }
+  ]
+}

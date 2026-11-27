@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import ServiceHeroSection from '@/components/sections/services/ServiceHeroSection.astro';
+import ServiceListSection from '@/components/sections/services/ServiceListSection.astro';
+---
+
+<BaseLayout pageId="67de6f31c01feb0fa8801e89" title={pageTitle('Services', config.site.title)}>
+  <Navbar />
+  <main class="main">
+    <ServiceHeroSection />
+    <ServiceListSection />
+  </main>
+  <Footer />
+</BaseLayout>

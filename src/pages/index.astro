@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import HeroSection from '@/components/sections/home/HeroSection.astro';
+import AboutSection from '@/components/sections/home/AboutSection.astro';
+import ProjectsSection from '@/components/sections/home/ProjectsSection.astro';
+import ServiceSection from '@/components/sections/home/ServiceSection.astro';
+import GallerySection from '@/components/sections/home/GallerySection.astro';
+import TestimonialSection from '@/components/sections/shared/TestimonialSection.astro';
+import BlogSection from '@/components/sections/home/BlogSection.astro';
+import CtaSection from '@/components/sections/shared/CtaSection.astro';
+import interactionStyles from '@/data/interaction-styles.json';
+---
+
+<BaseLayout pageId="67d9a626f1c53d3cf51396af" title={config.site.title} interactionStyles={interactionStyles.index}>
+  <Navbar />
+  <main class="main">
+    <HeroSection />
+    <AboutSection />
+    <ProjectsSection />
+    <ServiceSection />
+    <GallerySection />
+    <TestimonialSection />
+    <BlogSection />
+    <CtaSection />
+  </main>
+  <Footer />
+</BaseLayout>

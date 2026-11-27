@@ -1,0 +1,69 @@
+---
+import config from '@/config/config.json';
+import menu from '@/config/menu.json';
+import social from '@/config/social.json';
+
+/*
+ * Footer (identical on every page). Social links from src/config/social.json:
+ * the first two sit left of the image, the next two right of it. Their
+ * id="w-node-…" attributes place them in the footer grid (aesthe.css).
+ */
+const gridIds = [undefined, undefined, 'w-node-_52ad0638-2448-e0a6-dff0-6a3cc3860481-c386046c', 'w-node-_52ad0638-2448-e0a6-dff0-6a3cc3860486-c386046c'];
+const links = social.footer.map((link, i) => ({ ...link, gridId: gridIds[i] }));
+const before = links.slice(0, 2);
+const after = links.slice(2);
+---
+
+<section data-w-id="52ad0638-2448-e0a6-dff0-6a3cc386046c" class="footer-section">
+  <div class="footer-contents-wrapper">
+    <div class="footer-brand-logo-block">
+      <div class="footer-brand-logo">{config.site.brand_name}</div>
+    </div>
+    <div class="w-layout-blockcontainer main-container is-footer w-container">
+      <div data-w-id="52ad0638-2448-e0a6-dff0-6a3cc3860474" class="footer-links-wrapper">
+        {
+          before.map((link) => (
+            <div id={link.gridId} class="footer-single-link-text-block">
+              <a href={link.url} target="_blank" rel="noopener" class="footer-link-text-block w-inline-block">
+                <p class="footer-link-text body-secondary">{link.name}</p>
+                <div class="footer-link-text-liner"></div>
+              </a>
+            </div>
+          ))
+        }
+        <div class="footer-image-block"><img src="/images/footer_image.webp" loading="lazy" sizes="100vw" srcset="/images/footer_image-p-500.webp 500w, /images/footer_image.webp 546w" alt="Footer Image" class="footer-image"></div>
+        {
+          after.map((link) => (
+            <div id={link.gridId} class="footer-single-link-text-block">
+              <a href={link.url} target="_blank" rel="noopener" class="footer-link-text-block w-inline-block">
+                <p class="footer-link-text body-secondary">{link.name}</p>
+                <div class="footer-link-text-liner"></div>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+      <div class="footer-contact-info-wrapper">
+        <div data-w-id="4f8ee212-c912-1edf-a48c-de27847000ba" class="footer-contact-info-text-block">
+          <a href={config.contact.phone_href} class="footer-contact-info-text">{config.contact.phone}</a>
+          <div class="footer-link-text-liner"></div>
+        </div>
+        <div data-w-id="b6f1041e-afea-2e55-1eef-412afbd2d65f" class="footer-contact-info-text-block">
+          <a href={`mailto:${config.contact.email}`} class="footer-contact-info-text">{config.contact.email}</a>
+          <div class="footer-link-text-liner"></div>
+        </div>
+      </div>
+      <div class="footer-liner"></div>
+      <div data-w-id="52ad0638-2448-e0a6-dff0-6a3cc3860491" class="footer-bottom-contents-block">
+        <div class="footer-lower-text-block">
+          <p class="footer-lower-text">{config.footer.credits.map((credit, i) => <Fragment>{i > 0 ? ' ' : ''}{credit.label} <a href={credit.url} target="_blank" rel="noopener" class="footer-lower-text-link">{credit.name}</a></Fragment>)}
+          </p>
+        </div>
+        <div class="footer-lower-links-block">
+          {menu.footer.map((link) => <a href={link.url} class="footer-lower-text">{link.name}</a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bg"></div>
+</section>

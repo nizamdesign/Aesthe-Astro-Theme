@@ -1,0 +1,37 @@
+---
+import type { ProjectEntry } from '@/lib/cms';
+
+/** Project page: hero (project image) and details. */
+interface Props {
+  project: ProjectEntry;
+}
+const { project } = Astro.props;
+const heroStyle = project.image ? `background-image:url("${project.image.url}")` : undefined;
+---
+
+<section style={heroStyle} class="hero-section is-projects">
+  <div class="hero-bg is-black-60"></div>
+  <div class="w-layout-blockcontainer main-container zindex---1 w-container">
+    <div class="hero-contents-wrapper">
+      <div class="hero-header-block">
+        <div class="display-title-block">
+          <div class="overflow-none">
+            <h1 class="display-title one">{project.title}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="project-details-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="project-details-contents-wrapper">
+      <div data-w-id="b5b080c8-cc55-5d8f-2e50-6a0da9ecfa34" style="opacity:0" class="project-info-texts-block">
+        <p class="blog-info-text">{project.dateLabel}</p>
+      </div>
+      <div data-w-id="8cb2793d-b658-2714-82fc-597d11d197cb" style="opacity:0" class="project-details-block">
+        <div class="project-details w-richtext" set:html={project.detailsHtml} />
+      </div>
+    </div>
+  </div>
+</section>

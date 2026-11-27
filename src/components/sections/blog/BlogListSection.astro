@@ -1,0 +1,59 @@
+---
+import BlogCard from '@/components/cms/BlogCard.astro';
+import type { BlogEntry } from '@/lib/cms';
+import { getBlogCategories } from '@/lib/cms';
+import { linkProps } from '@/lib/utils';
+
+/**
+ * Category filter + blog card grid, used on /blog (all posts) and on
+ * /blog-categories/[slug] (that category's posts). As in the original, the
+ * "All" link is repeated in every filter item and hidden after the first one.
+ */
+interface Props {
+  blogs: BlogEntry[];
+  variant: 'blog' | 'category';
+}
+const { blogs, variant } = Astro.props;
+const categories = await getBlogCategories();
+const path = Astro.url.pathname;
+---
+
+<section class="blog-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-contents-wrapper">
+      <div class="blog-categories-block">
+        <div class="blog-category-list-wrapper w-dyn-list">
+          {categories.length > 0 ? (
+                <div role="list" class="blog-category-list w-dyn-items">
+                  {categories.map((category, i) => (
+                    <div role="listitem" class="blog-category-item w-dyn-item">
+                      <a {...linkProps(path, '/blog', i === 0 ? 'blog-category w-inline-block' : 'blog-category w-inline-block w-condition-invisible')}>
+                        <p class="blog-main-category-text">All</p>
+                      </a>
+                      <a {...linkProps(path, `/blog-categories/${category.slug}`, 'blog-category w-inline-block')}>
+                        <p class="blog-main-category-text">{category.name}</p>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="w-dyn-empty">
+                  <div>No items found.</div>
+                </div>
+              )}
+        </div>
+      </div>
+      <div class="blog-collection-list-wrapper w-dyn-list">
+        {blogs.length > 0 ? (
+              <div role="list" class="blog-cards-block w-dyn-items">
+                {blogs.map((blog) => <BlogCard blog={blog} variant={variant} />)}
+              </div>
+            ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+            )}
+      </div>
+    </div>
+  </div>
+</section>

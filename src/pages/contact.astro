@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import ContactHeroSection from '@/components/sections/contact/ContactHeroSection.astro';
+import ContactSection from '@/components/sections/contact/ContactSection.astro';
+---
+
+<BaseLayout pageId="67da7f7eb16ae58b168aeb60" title={pageTitle('Contact', config.site.title)}>
+  <Navbar />
+  <main class="main">
+    <ContactHeroSection />
+    <ContactSection />
+  </main>
+  <Footer />
+</BaseLayout>

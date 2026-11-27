@@ -1,0 +1,40 @@
+---
+import type { BlogEntry } from '@/lib/cms';
+
+/** Blog post page: hero (details image) and the post. */
+interface Props {
+  blog: BlogEntry;
+}
+const { blog } = Astro.props;
+const hero = blog.detailsImage ?? blog.image;
+const heroStyle = hero ? `background-image:url("${hero.url}")` : undefined;
+---
+
+<section style={heroStyle} class="hero-section is-blog-details">
+  <div class="hero-bg is-black-68"></div>
+  <div class="w-layout-blockcontainer main-container zindex---1 w-container">
+    <div class="hero-contents-wrapper">
+      <div class="hero-header-block">
+        <div class="display-title-block">
+          <div class="overflow-none">
+            <h1 class="display-title one">{blog.title}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="blog-details-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-details-contents-wrapper">
+      <div data-w-id="8b4c3633-b4cc-2dac-5985-5a3a3e83bad2" style="opacity:0" class="blog-info-texts-block">
+        <p class="blog-info-text">{blog.readingTime}</p>
+        <p class="blog-info-text">          /          </p>
+        <p class="blog-info-text">{blog.monthLabel}</p>
+      </div>
+      <div data-w-id="3b8cfb87-9988-a6a5-e610-2d9b6622f71b" style="opacity:0" class="blog-details-block">
+        <div class="blog-details w-richtext" set:html={blog.contentHtml} />
+      </div>
+    </div>
+  </div>
+</section>

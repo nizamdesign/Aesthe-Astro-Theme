@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import NotFoundSection from '@/components/sections/not-found/NotFoundSection.astro';
+---
+
+<BaseLayout pageId="67db0403131ca0b295170e05" title={pageTitle('Not Found', config.site.title)} noindex>
+  <NotFoundSection />
+</BaseLayout>

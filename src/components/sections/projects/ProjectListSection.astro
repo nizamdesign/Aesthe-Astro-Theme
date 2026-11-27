@@ -1,0 +1,54 @@
+---
+import { getProjects, type ProjectEntry } from '@/lib/cms';
+
+const projects = await getProjects();
+const background = (project: ProjectEntry) => (project.image ? `background-image:url("${project.image.url}");` : '');
+---
+
+<section class="projects-section-v2">
+  <div class="w-layout-blockcontainer main-container projects-v2-contents-wrapper w-container">
+    <div class="projects-v2-contents-wrapper">
+      <div class="projects-v2-cards-wrapper w-dyn-list">
+        {projects.length > 0 ? (
+            <div role="list" class="projects-v2-cards-block w-dyn-items">
+              {projects.map((project) => (
+                <div data-w-id="3a803ed6-2625-1cac-2584-116e8a31e504" style={`${background(project)}opacity:0`} role="listitem" class="projects-card w-dyn-item">
+                  <div style="height:0px" class="projects-card-bg"></div>
+                  <div class="project-card-inner-contents-wrapper">
+                    <a data-w-id="8e520c71-c295-f759-c2c9-1fbe1b1a0812" style="opacity:0" href={`/projects/${project.slug}`} class="projects-name-block w-inline-block">
+                      <div aria-label="projects-text-icon" class="projects-text-icon w-embed"><svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M0 11H21M10.5 0.5L10.5 21.5M17.4333 4.0386L2.58406 18.8878M17.9925 18.8877L3.14322 4.03842" stroke="currentColor" stroke-width="1.90909"></path>
+                        </svg></div>
+                      <div class="project-name">{project.title}</div>
+                    </a>
+                    <div data-w-id="6c35c9fb-a17e-ab10-0569-71765a7bc6bf" style="opacity:0" class="projects-bottom-contents-wrapper">
+                      <a href={`/projects/${project.slug}`} class="projects-summary-block w-inline-block">
+                        <h2 class="projects-summary">{project.summary}</h2>
+                      </a>
+                      <div class="projects-button-block">
+                        <a data-w-id="d12863aa-d83a-8ff7-920b-3a2bfb7fb0f2" href={`/projects/${project.slug}`} class="project-button w-inline-block">
+                          <div class="button-icon-block">
+                            <div aria-label="button-icon" style="-webkit-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="button-icon w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M29.0839 18.4395L15.3014 32.2197L17.0001 33.9041L33.6543 17.2499L17.0001 0.595702L15.3014 2.28016L29.0863 16.0603L0.345885 16.0603L0.345885 18.4395L29.0839 18.4395Z" fill="currentColor"></path>
+                              </svg></div>
+                            <div aria-label="button-icon-ab" style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);color:rgb(8,10,12)" class="button-icon-ab w-embed"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M29.0839 18.4395L15.3014 32.2197L17.0001 33.9041L33.6543 17.2499L17.0001 0.595702L15.3014 2.28016L29.0863 16.0603L0.345885 16.0603L0.345885 18.4395L29.0839 18.4395Z" fill="currentColor"></path>
+                              </svg></div>
+                          </div>
+                          <div class="secondary-button-bg-overlay black"></div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="w-dyn-empty">
+              <div>No items found.</div>
+            </div>
+          )}
+      </div>
+    </div>
+  </div>
+</section>

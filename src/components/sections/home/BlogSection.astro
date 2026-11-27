@@ -1,0 +1,50 @@
+---
+import BlogCard from '@/components/cms/BlogCard.astro';
+import { getBlogs } from '@/lib/cms';
+
+// The three newest posts.
+const blogs = (await getBlogs()).slice(0, 3);
+---
+
+<section class="blog-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="blog-contents-wrapper">
+      <div class="blog-header-block">
+        <div class="blog-header-left-contents-block">
+          <div data-w-id="497959a4-f41b-3ff3-0d25-3bd23598bdad" style="opacity:0" class="section-subtitle-block">
+            <p class="section-subtitle body-main">/ blog</p>
+          </div>
+          <div class="section-title-block">
+            <div class="overflow-none">
+              <h2 class="section-title one">Space Stories</h2>
+            </div>
+          </div>
+        </div>
+        <div class="blog-header-right-contents-block">
+          <div class="blog-summary-block">
+            <p data-w-id="8d92cff3-c28b-6662-b886-1ac051f7dd42" style="opacity:0" class="blog-summary body-main">More than just a space—your home should be a true reflection of who you are, where every detail speaks your style, your story, and your way of living.</p>
+          </div>
+          <div data-w-id="f834a891-312e-50c1-b4a9-3b1d62c68413" style="opacity:0" class="blog-header-button-block">
+            <a href="/blog" class="primary-button w-inline-block">
+              <p class="button-text body-main">Explore more</p>
+              <div class="button-bg-overlay"></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-cards-wrapper">
+        <div class="blog-collection-list-wrapper w-dyn-list">
+          {blogs.length > 0 ? (
+              <div role="list" class="blog-cards-block w-dyn-items">
+                {blogs.map((blog) => <BlogCard blog={blog} variant="home" />)}
+              </div>
+            ) : (
+              <div class="w-dyn-empty">
+                <div>No items found.</div>
+              </div>
+            )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

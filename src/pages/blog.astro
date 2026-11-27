@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import BlogHeroSection from '@/components/sections/blog/BlogHeroSection.astro';
+import BlogListSection from '@/components/sections/blog/BlogListSection.astro';
+import { getBlogs } from '@/lib/cms';
+
+const blogs = await getBlogs();
+---
+
+<BaseLayout pageId="67da7f541e0179c994a3a3b9" title={pageTitle('Blog', config.site.title)}>
+  <Navbar />
+  <main class="main">
+    <BlogHeroSection />
+    <BlogListSection blogs={blogs} variant="blog" />
+  </main>
+  <Footer />
+</BaseLayout>

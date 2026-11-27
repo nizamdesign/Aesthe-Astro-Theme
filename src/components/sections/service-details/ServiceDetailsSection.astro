@@ -1,0 +1,32 @@
+---
+import type { ServiceEntry } from '@/lib/cms';
+
+/** Service page: hero (service image) and details. */
+interface Props {
+  service: ServiceEntry;
+}
+const { service } = Astro.props;
+const heroStyle = service.image ? `background-image:url("${service.image.url}")` : undefined;
+---
+
+<section style={heroStyle} class="hero-section is-service-details">
+  <div class="hero-bg is-home"></div>
+  <div class="w-layout-blockcontainer main-container zindex---1 w-container">
+    <div class="hero-contents-wrapper">
+      <div class="hero-header-block">
+        <div class="display-title-block">
+          <div class="overflow-none">
+            <h1 class="display-title one">{service.title}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="service-details-section">
+  <div class="w-layout-blockcontainer main-container w-container">
+    <div class="service-details-contents-wrapper">
+      <div data-w-id="4ed68684-a0f8-1535-26aa-9b715be964b7" style="opacity:0" class="service-details w-richtext" set:html={service.detailsHtml} />
+    </div>
+  </div>
+</section>

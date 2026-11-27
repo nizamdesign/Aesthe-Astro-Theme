@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/global/Navbar.astro';
+import Footer from '@/components/global/Footer.astro';
+import config from '@/config/config.json';
+import { pageTitle } from '@/lib/utils';
+import CategoryHeroSection from '@/components/sections/blog-category/CategoryHeroSection.astro';
+import BlogListSection from '@/components/sections/blog/BlogListSection.astro';
+import type { GetStaticPaths } from 'astro';
+import { getBlogCategories, getBlogs, type BlogCategoryEntry, type BlogEntry } from '@/lib/cms';
+
+export const getStaticPaths = (async () => {
+  const [categories, blogs] = await Promise.all([getBlogCategories(), getBlogs()]);
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category, blogs: blogs.filter((blog) => blog.category?.slug === category.slug) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, blogs } = Astro.props as { category: BlogCategoryEntry; blogs: BlogEntry[] };
+---
+
+<BaseLayout pageId="67da622b27d1fcaa998ce712" title={pageTitle(category.name, config.site.title)}>
+  <Navbar />
+  <main class="main">
+    <CategoryHeroSection />
+    <BlogListSection blogs={blogs} variant="category" />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import menu from '@/config/menu.json';
+import { linkProps } from '@/lib/utils';
+import { resolveMenuUrl } from '@/lib/cms';
+
+/*
+ * Full-screen menu navbar (identical on every page). Links come from src/config/menu.json;
+ * the link to the current page gets w--current and aria-current="page" (except the sample
+ * "CMS Pages" links, which the original never marks).
+ * The per-position classes (one … five, white-24 …) are the original animation targets.
+ */
+const path = Astro.url.pathname;
+const groups = await Promise.all(
+  menu.dropdown.groups.map(async (g) => ({ ...g, links: await Promise.all(g.links.map(async (l) => ({ ...l, url: await resolveMenuUrl(l.url), sample: l.url.endsWith('/:first') }))) })),
+);
+const mainBlocks = ['one white-24', 'two white-27', 'three white-30'];
+const mainLinkClass = ['nav-menu-link-text white-71', 'nav-menu-link-text', 'nav-menu-link-text'];
+const afterBlocks = ['five'];
+---
+
+<div class="nav-wrapper">
+  <nav class="nav">
+    <div class="w-layout-blockcontainer main-container w-container">
+      <div class="nav-contents-wrapper">
+        <a {...linkProps(path, '/', 'nav-brand-block white-5 w-inline-block')} aria-label="Home">
+          <div class="nav-brand-logo is-black white-6 w-embed"><svg width="146" height="37" viewBox="0 0 146 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.254688 36L9.53469 9.6H14.8947L24.1747 36H20.2147L12.4547 12.68H11.9747L4.21469 36H0.254688ZM4.65469 30.08V27.28H20.2147V30.08H4.65469ZM28.7838 36V9.6H32.4638V36H28.7838ZM30.6638 36V32.84H47.3038V36H30.6638ZM30.6638 24V21.04H45.4238V24H30.6638ZM30.6638 12.72V9.6H47.2638V12.72H30.6638ZM61.4222 36.52C59.6622 36.52 58.1155 36.3333 56.7822 35.96C55.4755 35.5867 54.3689 35.04 53.4622 34.32C52.5822 33.5733 51.9289 32.6667 51.5022 31.6C51.0755 30.5333 50.8889 29.2933 50.9422 27.88L54.2622 27.16C54.1555 28.5467 54.3822 29.7067 54.9422 30.64C55.5022 31.5733 56.3555 32.28 57.5022 32.76C58.6489 33.2133 59.9955 33.44 61.5422 33.44C63.0355 33.44 64.3022 33.2533 65.3422 32.88C66.3822 32.5067 67.1555 31.9867 67.6622 31.32C68.1955 30.6533 68.4622 29.8933 68.4622 29.04C68.4622 28.08 68.1555 27.32 67.5422 26.76C66.9289 26.2 66.1022 25.7733 65.0622 25.48C64.0489 25.16 62.9155 24.8667 61.6622 24.6C60.4355 24.3333 59.2089 24.0267 57.9822 23.68C56.7555 23.3333 55.6489 22.8933 54.6622 22.36C53.7022 21.8 52.9155 21.08 52.3022 20.2C51.7155 19.2933 51.4222 18.1467 51.4222 16.76C51.4222 15.1867 51.8089 13.8267 52.5822 12.68C53.3822 11.5333 54.5022 10.6533 55.9422 10.04C57.3822 9.4 59.0755 9.08 61.0222 9.08C62.9422 9.08 64.6489 9.38667 66.1422 10C67.6622 10.6133 68.8622 11.52 69.7422 12.72C70.6222 13.8933 71.0889 15.3467 71.1422 17.08L67.7022 17.92C67.7022 16.96 67.5289 16.12 67.1822 15.4C66.8622 14.6533 66.4089 14.0533 65.8222 13.6C65.2355 13.12 64.5289 12.76 63.7022 12.52C62.8755 12.2533 61.9689 12.12 60.9822 12.12C59.7822 12.12 58.7289 12.3067 57.8222 12.68C56.9155 13.0533 56.2089 13.56 55.7022 14.2C55.1955 14.84 54.9422 15.6 54.9422 16.48C54.9422 17.52 55.3022 18.3467 56.0222 18.96C56.7689 19.5467 57.7289 20.0133 58.9022 20.36C60.0755 20.7067 61.3289 21.0267 62.6622 21.32C63.8089 21.56 64.9289 21.8533 66.0222 22.2C67.1422 22.52 68.1555 22.96 69.0622 23.52C69.9689 24.0533 70.6889 24.76 71.2222 25.64C71.7555 26.52 72.0222 27.64 72.0222 29C72.0222 30.52 71.6222 31.84 70.8222 32.96C70.0489 34.08 68.8755 34.96 67.3022 35.6C65.7289 36.2133 63.7689 36.52 61.4222 36.52ZM82.665 36V9.6H86.345V36H82.665ZM74.625 12.8V9.6H94.385V12.8H74.625ZM116.343 36V9.6H120.023V36H116.343ZM98.8228 36V9.6H102.503V36H98.8228ZM100.663 24.08V20.92H117.823V24.08H100.663ZM126.87 36V9.6H130.55V36H126.87ZM128.75 36V32.84H145.39V36H128.75ZM128.75 24V21.04H143.51V24H128.75ZM128.75 12.72V9.6H145.35V12.72H128.75ZM136.39 6.4H133.31L136.19 0.199998H140.19L136.39 6.4Z" fill="currentColor"></path>
+            </svg></div>
+          <div class="nav-brand-logo is-white w-embed"><svg width="146" height="37" viewBox="0 0 146 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.254688 36L9.53469 9.6H14.8947L24.1747 36H20.2147L12.4547 12.68H11.9747L4.21469 36H0.254688ZM4.65469 30.08V27.28H20.2147V30.08H4.65469ZM28.7838 36V9.6H32.4638V36H28.7838ZM30.6638 36V32.84H47.3038V36H30.6638ZM30.6638 24V21.04H45.4238V24H30.6638ZM30.6638 12.72V9.6H47.2638V12.72H30.6638ZM61.4222 36.52C59.6622 36.52 58.1155 36.3333 56.7822 35.96C55.4755 35.5867 54.3689 35.04 53.4622 34.32C52.5822 33.5733 51.9289 32.6667 51.5022 31.6C51.0755 30.5333 50.8889 29.2933 50.9422 27.88L54.2622 27.16C54.1555 28.5467 54.3822 29.7067 54.9422 30.64C55.5022 31.5733 56.3555 32.28 57.5022 32.76C58.6489 33.2133 59.9955 33.44 61.5422 33.44C63.0355 33.44 64.3022 33.2533 65.3422 32.88C66.3822 32.5067 67.1555 31.9867 67.6622 31.32C68.1955 30.6533 68.4622 29.8933 68.4622 29.04C68.4622 28.08 68.1555 27.32 67.5422 26.76C66.9289 26.2 66.1022 25.7733 65.0622 25.48C64.0489 25.16 62.9155 24.8667 61.6622 24.6C60.4355 24.3333 59.2089 24.0267 57.9822 23.68C56.7555 23.3333 55.6489 22.8933 54.6622 22.36C53.7022 21.8 52.9155 21.08 52.3022 20.2C51.7155 19.2933 51.4222 18.1467 51.4222 16.76C51.4222 15.1867 51.8089 13.8267 52.5822 12.68C53.3822 11.5333 54.5022 10.6533 55.9422 10.04C57.3822 9.4 59.0755 9.08 61.0222 9.08C62.9422 9.08 64.6489 9.38667 66.1422 10C67.6622 10.6133 68.8622 11.52 69.7422 12.72C70.6222 13.8933 71.0889 15.3467 71.1422 17.08L67.7022 17.92C67.7022 16.96 67.5289 16.12 67.1822 15.4C66.8622 14.6533 66.4089 14.0533 65.8222 13.6C65.2355 13.12 64.5289 12.76 63.7022 12.52C62.8755 12.2533 61.9689 12.12 60.9822 12.12C59.7822 12.12 58.7289 12.3067 57.8222 12.68C56.9155 13.0533 56.2089 13.56 55.7022 14.2C55.1955 14.84 54.9422 15.6 54.9422 16.48C54.9422 17.52 55.3022 18.3467 56.0222 18.96C56.7689 19.5467 57.7289 20.0133 58.9022 20.36C60.0755 20.7067 61.3289 21.0267 62.6622 21.32C63.8089 21.56 64.9289 21.8533 66.0222 22.2C67.1422 22.52 68.1555 22.96 69.0622 23.52C69.9689 24.0533 70.6889 24.76 71.2222 25.64C71.7555 26.52 72.0222 27.64 72.0222 29C72.0222 30.52 71.6222 31.84 70.8222 32.96C70.0489 34.08 68.8755 34.96 67.3022 35.6C65.7289 36.2133 63.7689 36.52 61.4222 36.52ZM82.665 36V9.6H86.345V36H82.665ZM74.625 12.8V9.6H94.385V12.8H74.625ZM116.343 36V9.6H120.023V36H116.343ZM98.8228 36V9.6H102.503V36H98.8228ZM100.663 24.08V20.92H117.823V24.08H100.663ZM126.87 36V9.6H130.55V36H126.87ZM128.75 36V32.84H145.39V36H128.75ZM128.75 24V21.04H143.51V24H128.75ZM128.75 12.72V9.6H145.35V12.72H128.75ZM136.39 6.4H133.31L136.19 0.199998H140.19L136.39 6.4Z" fill="currentColor"></path>
+            </svg></div>
+
+        </a>
+        <div class="nav-menu-liner-block is-white">
+          <div class="nav-menu-liner white one"></div>
+          <div class="nav-menu-liner white two"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-menu-wrapper">
+    <div class="nav-menu-bg white-12">
+      <div class="nav-menu-bg-single-column one"></div>
+      <div class="nav-menu-bg-single-column two"></div>
+      <div class="nav-menu-bg-single-column three"></div>
+      <div class="nav-menu-bg-single-column four"></div>
+      <div class="nav-menu-bg-single-column five"></div>
+      <div class="nav-menu-bg-single-column six"></div>
+      <div class="nav-menu-bg-single-column seven"></div>
+      <div class="nav-menu-bg-single-column eight"></div>
+    </div>
+    <div class="nav-menu-contents-wrapper white-21">
+      <div class="nav-menu-intems-wrapper">
+        {
+          menu.main.map((item, i) => (
+            <div class="menu-item-wraper white-69">
+              <div class={`nav-menu-block ${mainBlocks[i] ?? ''}`}>
+                <a {...linkProps(path, item.url, mainLinkClass[i] ?? 'nav-menu-link-text')}>{item.name}</a>
+              </div>
+            </div>
+          ))
+        }
+        <div class="nav-menu-intems-wrapper">
+          <div class="nav-menu-block four">
+            <div data-delay="200" data-hover="false" class="nav-menu-dropdown w-dropdown">
+              <div class="nav-menu-drop-down-toggle w-dropdown-toggle">
+                <div class="nav-menu-link-text">{menu.dropdown.name}</div>
+                <div aria-label="nav-menu-icon" class="nav-menu-icon w-embed"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 14L18.8737 23.8525C19.6403 24.6174 20.0237 25 20.5 25C20.9763 25 21.3597 24.6174 22.1263 23.8525L32 14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg></div>
+              </div>
+              <nav class="nav-menu-inner-contents-block white-38 w-dropdown-list">
+                <div class="drop-down-menu-block white-39">
+                  {
+                    groups.map((group) => (
+                      <div class="dropdown-link-single-block white-59">
+                        <div class="dropdown-inner-header-block white-60">
+                          <h4 class="section-title white-61">{group.title}</h4>
+                          <div class="nav-dropdown-liner white-62"></div>
+                        </div>
+                        <div class="dropdown-links-block white-63">
+                          {group.links.map((link) => (link.sample ? <a href={link.url} class="nav-dropdown-link w-dropdown-link">{link.name}</a> : <a {...linkProps(path, link.url, 'nav-dropdown-link w-dropdown-link')}>{link.name}</a>))}
+                        </div>
+                      </div>
+                    ))
+                  }
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+        {
+          menu.after_dropdown.map((item, i) => (
+            <div class="menu-item-wraper white-69">
+              <div class={`nav-menu-block ${afterBlocks[i] ?? ''}`}>
+                <a {...linkProps(path, item.url, 'nav-menu-link-text')}>{item.name}</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

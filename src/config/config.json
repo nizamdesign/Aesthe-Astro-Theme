@@ -1,0 +1,26 @@
+{
+  "site": {
+    "title": "Aesthe - Astro Interior Design Website Template",
+    "base_url": "https://aesthe-astro-theme.vercel.app",
+    "lang": "en",
+    "favicon": "/images/favicon.svg",
+    "apple_touch_icon": "/images/webclip.svg",
+    "brand_name": "Aesthé"
+  },
+  "metadata": {
+    "description": "Aesthe is a modern, responsive and fully customizable Astro theme for interior design studios and professionals. With elegant layouts and smooth animations, Aesthe helps showcase your projects, team and design approach professionally, attracting clients and building your brand online.",
+    "og_image": "/images/aesthe_open_graph.webp",
+    "twitter_card": "summary_large_image"
+  },
+  "contact": {
+    "phone": "+1 (555) 123-4567",
+    "phone_href": "tel:+1(555)123-4567",
+    "email": "hello@aesthé.com"
+  },
+  "footer": {
+    "credits": [
+      { "label": "Design by", "name": "Glimix Studio", "url": "https://glimix.studio" },
+      { "label": "- Powered by", "name": "Astro", "url": "https://astro.build" }
+    ]
+  }
+}
